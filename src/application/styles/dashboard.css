@@ -3,7 +3,8 @@
 .side>.brand{margin-bottom:28px}
 .side nav{width:208px}
 .side nav button,.side-foot>button{width:208px;height:48px;padding:0 16px;gap:14px;font-size:16px}
-.sidebar-icon{width:22px;height:22px;display:block;flex:0 0 22px}
+.sidebar-icon{width:24px;height:24px;display:grid;place-items:center;flex:0 0 24px}
+.sidebar-icon-glyph{display:block;background:currentColor;mask-repeat:no-repeat;mask-position:center;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;-webkit-mask-position:center;-webkit-mask-size:100% 100%}
 .side-foot>div{width:208px;padding:20px;border-radius:16px}
 .side-foot>div>b{display:grid;place-items:center}.side-foot>div>b .sidebar-icon{width:26px;height:26px}
 .main{position:relative;width:100%;min-width:0}
@@ -37,7 +38,16 @@
 .balance-main p{display:flex;align-items:center;gap:8px;margin:0;color:#aba5a5;font-size:14px;line-height:20px}
 .balance-main p b{color:#fff;font-weight:600}
 .balance section{width:100%;margin:0}
-.balance section button{width:160px;height:44px}
+.balance section button{
+  width:160px;
+  height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  white-space:nowrap;
+  word-break:keep-all;
+  overflow-wrap:normal;
+}
 .balance section>p{gap:28px}
 .balance section p span{gap:2px;font-size:12px;line-height:16px;color:#aba5a5}
 .balance section p b{font-size:16px;line-height:24px;margin:0;font-weight:600}
@@ -50,7 +60,9 @@
 .transactions{width:100%;height:400px;padding:21px 25px 24px}
 .transactions header{height:26px;align-items:center;margin-bottom:8px}
 .transactions h3{font-size:18px;line-height:26px}
-.tx{height:64px}
+.tx{width:100%;height:64px;padding:0;border:0;background:transparent;text-align:left;color:inherit;cursor:pointer}
+.tx:hover{background:#fafafa}
+.tx:focus-visible{outline:2px solid #090909;outline-offset:2px;border-radius:10px}
 .tx>i{width:40px;height:40px}
 .promos{width:100%;height:400px;gap:24px}
 .promos article{height:188px;padding:24px}

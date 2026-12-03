@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/app/auth.css"],"sourcesContent":["@media(max-width:1000px){.flow,.success{width:calc(100% - 48px)}.otp{gap:7px}.otp input{width:calc((100% - 35px)/6)}}\n@media(max-width:720px){.flow,.success{width:calc(100% - 40px);margin:0 auto;padding:40px 0}.otp input{height:56px}.success .primary,.progress{width:100%}}\n"],"names":[],"mappings":"AAAA;EAAyB;;;;EAAuC;;;;EAAa;;;;;AAC7E;EAAwB;;;;;;EAAoE;;;;EAAuB"}}]
-}

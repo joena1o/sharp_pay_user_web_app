@@ -52,6 +52,206 @@ button,input,select{min-width:0}
   .promos button{width:144px!important;min-width:144px!important;max-width:144px!important;height:40px!important;margin-top:18px!important;padding:0 16px!important;border-radius:10px!important;font-size:13px!important;line-height:18px!important;font-weight:600!important}
 }
 
+/* Must remain last: wallet action and summary groups are flex siblings. */
+.balance section{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:flex-end!important;
+  justify-content:space-between!important;
+  flex-wrap:nowrap!important;
+  width:100%!important;
+  gap:clamp(48px,7vw,96px)!important;
+}
+.balance section>div{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  gap:20px!important;
+}
+.balance section>p{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  margin:0 0 0 auto!important;
+  gap:44px!important;
+}
+.balance section button{
+  flex:0 0 auto!important;
+  width:clamp(150px,16vw,190px)!important;
+}
+
+@media(max-width:560px){
+  .balance section{display:grid!important;grid-template-columns:1fr!important;align-items:stretch!important;gap:28px!important}
+  .balance section>div{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;gap:12px!important}
+  .balance section button{width:100%!important}
+  .balance section>p{width:100%!important;margin:0!important;flex-direction:row!important;justify-content:space-between!important;gap:24px!important}
+}
+
+/* Final dashboard mobile alignment: preserve deliberate breathing room and align
+   the first quick-action icon with the section heading. */
+@media(max-width:720px){
+  .quick{padding:24px!important}
+  .quick h3{margin:0 0 20px!important}
+  .quick>div{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    justify-content:space-between!important;
+    column-gap:24px!important;
+    row-gap:24px!important;
+  }
+  .quick button{
+    flex:0 0 calc((100% - 48px)/3)!important;
+    width:calc((100% - 48px)/3)!important;
+    height:auto!important;
+    min-width:0!important;
+    padding:0!important;
+    align-items:center!important;
+  }
+  .quick button>span{
+    width:44px;
+    text-align:center;
+    white-space:nowrap;
+  }
+  .quick button:nth-child(3n + 1){align-items:flex-start!important;text-align:left}
+  .quick button:nth-child(3n){align-items:flex-end!important;text-align:right}
+}
+
+@container dashboard-balance (max-width:720px){
+  .balance section{
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:flex-end!important;
+    justify-content:space-between!important;
+    gap:clamp(40px,8cqw,88px)!important;
+  }
+  .balance section>div{
+    display:flex!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    gap:20px!important;
+  }
+  .balance section button{
+    width:clamp(150px,18cqw,190px)!important;
+    flex:0 0 auto!important;
+  }
+  .balance section>p{
+    display:flex!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    flex-direction:row!important;
+    justify-content:space-between!important;
+    gap:44px!important;
+  }
+}
+
+@container dashboard-balance (max-width:420px){
+  .balance section{
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    align-items:stretch!important;
+    row-gap:28px!important;
+  }
+  .balance section>div{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    width:100%!important;
+    gap:12px!important;
+  }
+  .balance section button{width:100%!important}
+  .balance section>p{width:100%!important}
+  .balance section>p{margin-top:0!important}
+}
+
+@media(min-width:721px) and (max-width:1200px){
+  .balance section{
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:flex-end!important;
+    justify-content:space-between!important;
+    flex-wrap:nowrap!important;
+    gap:clamp(48px,6vw,88px)!important;
+  }
+  .balance section>div,
+  .balance section>p{
+    display:flex!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    margin:0!important;
+  }
+  .balance section>div{gap:20px!important}
+  .balance section>p{gap:44px!important}
+}
+
+/* Wallet action row: this is intentionally unscoped so legacy viewport rules
+   cannot turn the two flex groups back into adjacent grid columns. */
+.balance section{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:flex-end!important;
+  justify-content:space-between!important;
+  flex-wrap:nowrap!important;
+  width:100%!important;
+  gap:clamp(48px,7vw,96px)!important;
+}
+.balance section>div{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  gap:20px!important;
+}
+.balance section>p{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  margin:0!important;
+  gap:44px!important;
+}
+.balance section button{
+  flex:0 0 auto!important;
+  width:clamp(150px,16vw,190px)!important;
+}
+
+@media(max-width:560px){
+  .balance section{
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    align-items:stretch!important;
+    gap:28px!important;
+  }
+  .balance section>div{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    width:100%!important;
+    gap:12px!important;
+  }
+  .balance section button{width:100%!important}
+  .balance section>p{
+    width:100%!important;
+    justify-content:space-between!important;
+    gap:24px!important;
+  }
+}
+
+/* Cascade-safe final fixes for the exact stacked breakpoints. */
+@media(max-width:1100px){
+  .settings-grid{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;gap:0!important}
+  .settings-grid>.settings-card-preview{order:-1!important;width:100%!important;max-width:none!important;margin:0 0 24px!important;padding:20px!important}
+  .settings-grid>.settings-card-preview .payment-card.small{width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:1.62;margin:0!important}
+  .settings-grid>.card-settings-panel{order:0!important;width:100%!important;margin:0!important}
+}
+
+@media(max-width:900px){
+  .balance section{display:flex!important;flex-direction:column!important;row-gap:24px!important}
+  .balance section>p{width:100%!important;margin:0!important}
+  .side nav button,.quick button,.card-actions button,.profile-item,.settings-nav button{white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important}
+}
+
+@media(max-width:520px){
+  .balance section{gap:24px!important;row-gap:24px!important}
+  .quick button{font-size:10px!important;letter-spacing:-.1px}
+  .card-actions button{font-size:11px!important}
+}
+
 @media(max-width:900px){
   .side-foot{display:flex!important;flex-direction:column!important;gap:16px!important;margin-top:auto!important;padding-top:20px!important}
   .side-foot>button{margin:0!important;flex:none}
@@ -72,7 +272,7 @@ button,input,select{min-width:0}
 }
 
 /* Shared navigation and process motion. */
-@keyframes sharppay-page-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sharppay-page-enter{from{opacity:.35}to{opacity:1}}
 @keyframes sharppay-panel-enter{from{opacity:0;transform:translateY(-8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 .dash,.transfer-page,.add-page,.cards-page,.bills-page,.bill-flow,.transactions-page,.transaction-detail-page,.transaction-receipt-page,.settings-page,.feature{animation:sharppay-page-enter .32s cubic-bezier(.22,1,.36,1) both}
 .transfer-form,.status-card,.receipt,.add-status-card,.bill-form,.bill-status-body>section,.settings-content>*{animation:sharppay-page-enter .28s cubic-bezier(.22,1,.36,1) both}
@@ -85,6 +285,25 @@ button:active:not(:disabled){transform:scale(.98)}
   .dash,.transfer-page,.add-page,.cards-page,.bills-page,.bill-flow,.transactions-page,.transaction-detail-page,.transaction-receipt-page,.settings-page,.feature,.transfer-form,.status-card,.receipt,.add-status-card,.bill-form,.bill-status-body>section,.settings-content>*,.search-panel,.notification-panel,.profile-panel,.transaction-filters{animation:none!important}
   button,a,input,select,.side{transition:none!important}
   button:active:not(:disabled){transform:none}
+}
+
+/* Final layout guarantees for sidebar, wallet card, card settings, and compact labels. */
+.account-card{justify-content:center!important}
+.balance{container-type:inline-size;container-name:dashboard-balance}
+.sidebar-icon{width:24px!important;height:24px!important;max-width:24px!important;max-height:24px!important;flex:0 0 24px!important;transform:none!important}
+.side nav button,.quick button,.card-actions button,.profile-item,.settings-nav button{white-space:nowrap!important}
+.quick button{min-width:0;font-size:clamp(10px,1vw,12px)!important}
+.card-actions button{font-size:clamp(11px,1vw,14px)!important}
+
+@media(max-width:1100px){
+  .settings-grid{display:flex!important;width:100%!important;flex-direction:column!important;align-items:stretch!important;gap:0!important}
+  .settings-grid>.settings-card-preview{order:-1!important;width:100%!important;max-width:none!important;margin:0 0 24px!important}
+  .settings-grid>.card-settings-panel{order:0!important;width:100%!important;max-width:none!important;margin:0!important}
+}
+
+@media(max-width:900px){
+  .balance section{row-gap:20px!important}
+  .balance section>p{margin-top:4px!important}
 }
 
 @container dashboard-promos (max-width:420px){
@@ -100,6 +319,19 @@ button:active:not(:disabled){transform:scale(.98)}
 
 @container virtual-card-panel (max-width:380px){
   .virtual-card-panel .card-actions{grid-template-columns:1fr!important}
+}
+
+@container dashboard-balance (max-width:720px){
+  .balance section{display:grid!important;grid-template-columns:minmax(0,1.12fr) minmax(250px,.88fr)!important;align-items:end!important;justify-content:stretch!important;column-gap:24px!important;row-gap:20px!important}
+  .balance section>div{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;gap:12px!important}
+  .balance section button{width:100%!important;min-width:0!important}
+  .balance section>p{display:flex!important;align-items:flex-start!important;justify-content:flex-start!important;width:100%!important;margin:0!important;gap:24px!important}
+  .balance section p span{min-width:0;white-space:nowrap!important}
+  .balance section p span:last-child{text-align:left}
+}
+
+@container dashboard-balance (max-width:420px){
+  .balance section{grid-template-columns:1fr!important;align-items:stretch!important;row-gap:24px!important}
 }
 
 @container card-settings (max-width:620px){
@@ -200,7 +432,7 @@ button:active:not(:disabled){transform:scale(.98)}
   .balance{padding:22px!important;border-radius:20px!important}
   .balance-main h2{font-size:34px!important;line-height:42px!important;overflow-wrap:anywhere}
   .balance-main p{flex-wrap:wrap;margin-bottom:16px!important}
-  .balance section{display:flex!important;align-items:stretch!important;flex-direction:column!important}
+  .balance section{align-items:stretch!important}
   .balance section>div{display:grid!important;grid-template-columns:1fr 1fr;width:100%}
   .balance section button{width:100%!important;min-width:0!important}
   .balance section>p{width:100%;margin:0!important;justify-content:space-between;gap:16px!important}
@@ -227,7 +459,7 @@ button:active:not(:disabled){transform:scale(.98)}
   .payment-card{width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:1.62;padding:clamp(18px,5vw,32px)!important}
   .payment-card>b{font-size:clamp(18px,5vw,28px)!important}
   .card-actions{grid-template-columns:1fr 1fr!important}
-  .details-grid,.settings-grid{display:block!important}
+  .details-grid{display:block!important}
   .card-information,.card-settings-panel,.settings-card-preview{margin-top:16px;padding:20px!important}
   .delete-card{height:auto!important;gap:16px;align-items:flex-start;flex-direction:column}
   .delete-card button{width:100%}
@@ -327,24 +559,24 @@ button:active:not(:disabled){transform:scale(.98)}
 }
 
 @media(max-width:520px){
-  .balance{min-height:0!important;padding:20px!important;gap:18px;border-radius:20px!important;justify-content:flex-start!important}
+  .balance{min-height:0!important;padding:24px!important;gap:20px!important;border-radius:20px!important;justify-content:flex-start!important}
   .balance-top{width:100%;align-items:center!important;gap:10px}
   .balance-label{font-size:12px;line-height:16px;white-space:nowrap}
   .balance>div small{padding:6px 9px;font-size:11px;line-height:16px}
-  .balance-main{gap:6px}
+  .balance-main{gap:8px;padding-bottom:4px}
   .balance-main h2{font-size:28px!important;line-height:36px!important;letter-spacing:-.4px;white-space:nowrap}
-  .balance-main p{gap:0;font-size:12px;line-height:18px;white-space:nowrap;margin-bottom:16px!important}
+  .balance-main p{gap:0;font-size:12px;line-height:18px;white-space:nowrap;margin-bottom:4px!important}
   .balance-main p b{margin-left:8px}
   .balance-main p .figma-icon{margin-left:10px;flex:0 0 16px}
   .balance-main p b{font-size:13px}
   .balance-main p .figma-icon{width:16px;height:16px}
-  .balance section{width:100%;gap:16px!important}
+  .balance section{width:100%;gap:28px!important;row-gap:28px!important;padding-bottom:4px}
   .balance section>div{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important}
-  .balance section button{height:42px!important;padding:0 10px;font-size:14px;line-height:20px}
-  .balance section>p{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;width:100%;align-items:start!important}
-  .balance section p span{min-width:0;gap:2px;font-size:11px;line-height:16px}
-  .balance section p span:last-child{text-align:right}
-  .balance section p b{font-size:13px;line-height:20px;white-space:nowrap}
+  .balance section button{height:44px!important;padding:0 10px;font-size:14px;line-height:20px;white-space:nowrap!important;overflow:hidden}
+  .balance section>p{display:flex!important;justify-content:flex-start!important;gap:24px!important;width:100%;align-items:flex-start!important}
+  .balance section p span{min-width:0;gap:5px;font-size:11px;line-height:16px}
+  .balance section p span:last-child{text-align:left}
+  .balance section p b{font-size:14px;line-height:22px;white-space:nowrap}
   .search>.figma-icon,.transactions-toolbar>label>.figma-icon,.help-search>.figma-icon{width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important;flex:0 0 20px;object-fit:contain}
   .transactions-toolbar>label,.help-search{height:46px!important;min-height:46px;padding:0 14px!important;gap:10px!important;border-radius:12px!important}
   .transactions-toolbar input,.help-search input,.search input{min-width:0;width:100%;height:100%;padding:0!important;border:0!important;background:transparent!important;font-size:14px!important;line-height:20px!important}
@@ -362,6 +594,46 @@ button:active:not(:disabled){transform:scale(.98)}
   .transactions-toolbar>.month-select>.figma-icon{width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important;flex:0 0 20px;object-fit:contain}
   .transaction-tools .month-filter{align-self:flex-start;width:max-content!important;max-width:100%;height:44px!important;min-height:44px!important;padding:0 14px!important;justify-content:flex-start}
   .bank-picker label input{height:52px!important;padding:0 16px!important;border-radius:12px!important;font-size:14px!important}
+}
+
+/* Final wallet override: keep after every legacy balance breakpoint. */
+.balance section{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:flex-end!important;
+  justify-content:space-between!important;
+  flex-wrap:nowrap!important;
+  width:100%!important;
+  gap:clamp(24px,4cqw,56px)!important;
+}
+.balance section>div{
+  display:flex!important;
+  flex:0 1 auto!important;
+  min-width:0!important;
+  width:auto!important;
+  gap:20px!important;
+}
+.balance section>p{
+  display:flex!important;
+  flex:0 0 auto!important;
+  min-width:0!important;
+  width:auto!important;
+  margin:0 0 0 auto!important;
+  justify-content:flex-start!important;
+  gap:32px!important;
+}
+.balance section button{
+  flex:0 1 clamp(150px,16cqw,190px)!important;
+  min-width:0!important;
+  width:clamp(150px,16cqw,190px)!important;
+}
+.balance section>p>span{min-width:0!important}
+
+@media(max-width:560px){
+  .balance section{display:grid!important;grid-template-columns:1fr!important;align-items:stretch!important;gap:28px!important}
+  .balance section>div{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;gap:12px!important}
+  .balance section button{width:100%!important}
+  .balance section>p{width:100%!important;margin:0!important;flex-direction:row!important;justify-content:space-between!important;gap:24px!important}
 }
 
 /* Final phone/tablet overrides: keep these after all legacy responsive rules. */
