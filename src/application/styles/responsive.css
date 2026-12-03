@@ -1,0 +1,383 @@
+/* Cross-feature responsive safeguards. Imported last so fixed Figma geometry can reflow safely. */
+html,body{max-width:100%;overflow-x:hidden}
+body{min-height:100dvh}
+img,svg{max-width:100%}
+button,input,select{min-width:0}
+.main,.dash,.transfer-page,.add-page,.cards-page,.bills-page,.bill-flow,.transactions-page,.settings-page{max-width:100%;min-width:0}
+.app{height:100dvh;min-height:100dvh;align-items:stretch;overflow:hidden;background:linear-gradient(90deg,#050505 0 256px,var(--bg) 256px)}
+.main{height:100dvh;min-height:100dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable}
+.top{position:sticky!important;top:0;z-index:30}
+.dash,.transfer-page,.add-page,.cards-page,.bills-page,.bill-flow,.transactions-page,.settings-page{min-height:calc(100dvh - 84px)!important;height:auto!important}
+.side{position:sticky;top:0;height:100dvh;min-height:100dvh;max-height:100dvh;align-self:start;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin}
+.transfer-options{height:auto!important}
+.transfer-options>button{height:auto!important;min-height:142px}
+.transfer-options>button span{min-width:0}
+.card-note,.frozen-banner{height:auto;min-height:44px}
+.card-info dd{height:auto!important;min-height:24px;overflow-wrap:anywhere}
+.card-info .card-limit{clear:both;margin-top:16px!important}
+.card-settings-panel{container-type:inline-size;container-name:card-settings}
+.virtual-card-panel{container-type:inline-size;container-name:virtual-card-panel}
+.promos{container-type:inline-size;container-name:dashboard-promos}
+
+@container dashboard-promos (max-width:620px){
+  .promos article{width:100%;height:auto!important;min-height:188px;padding:24px!important;overflow:hidden}
+  .promos h3{max-width:100%;font-size:20px;line-height:28px;white-space:normal!important;overflow-wrap:break-word}
+  .promos p{max-width:100%;white-space:normal;overflow-wrap:break-word}
+  .promos button{width:min(100%,288px);min-width:0;max-width:100%}
+}
+
+.account-copy-button{width:22px;height:22px;margin:0;padding:0;border:0;background:transparent;display:inline-grid;place-items:center;flex:0 0 22px;cursor:pointer}
+.account-copy-button .figma-icon{width:18px;height:18px;margin:0!important}
+.copy-toast{position:fixed;z-index:100;left:50%;bottom:28px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:11px 16px;border-radius:10px;background:#181818;color:#fff;font-size:13px;font-weight:600;line-height:18px;box-shadow:0 10px 28px rgba(0,0,0,.22);animation:toast-in .18s ease-out}
+@keyframes toast-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+
+.pin-entry{position:relative;display:block;width:max-content;margin:16px auto 12px;cursor:text}
+.pin-entry .pin-boxes{margin:0}
+.pin-entry>input{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;opacity:.01;pointer-events:auto;cursor:text;caret-color:transparent}
+.pin-entry:focus-within .pin-boxes span{border-color:#090909;box-shadow:0 0 0 1px #090909}
+
+@media(max-width:900px){
+  .main{padding-top:72px!important}
+  .top{position:fixed!important;z-index:45;top:0;left:0;right:0;width:100%!important;height:72px!important}
+  .search-panel{position:fixed!important;top:72px!important;left:16px!important;right:16px!important;width:auto!important;max-width:none!important}
+  .notification-panel,.profile-panel{position:fixed!important;top:80px!important}
+}
+
+@media(max-width:720px){
+  .activity>.promos{display:grid!important;gap:20px!important;margin-top:20px!important}
+  .promos article{width:100%!important;height:168px!important;min-height:168px!important;padding:22px!important;border-radius:14px!important;overflow:hidden}
+  .promos h3{margin:0!important;font-size:18px!important;line-height:24px!important;font-weight:700!important}
+  .promos p{margin:7px 0 0!important;font-size:13px!important;line-height:18px!important}
+  .promos article:last-child p{color:#aba5a5!important}
+  .promos button{width:144px!important;min-width:144px!important;max-width:144px!important;height:40px!important;margin-top:18px!important;padding:0 16px!important;border-radius:10px!important;font-size:13px!important;line-height:18px!important;font-weight:600!important}
+}
+
+@media(max-width:900px){
+  .side-foot{display:flex!important;flex-direction:column!important;gap:16px!important;margin-top:auto!important;padding-top:20px!important}
+  .side-foot>button{margin:0!important;flex:none}
+  .side-foot>div{margin:0!important;flex:none}
+}
+
+@media(max-width:900px){
+  .cards-page{width:100%!important;max-width:none!important}
+  .cards-grid{display:flex!important;width:100%!important;max-width:none!important;flex-direction:column!important;align-items:stretch!important}
+  .cards-grid>.virtual-card-panel{order:-1;width:100%!important;max-width:none!important;padding:16px!important;margin:0!important}
+  .card-overview-top{width:100%!important;grid-template-columns:1fr!important;gap:20px!important}
+  .card-overview-top>.payment-card{width:100%!important;max-width:none!important;margin:0!important}
+  .cards-grid>.recent-card-activity{width:100%!important;max-width:none!important;margin:0!important}
+  .settings-grid{display:flex!important;width:100%!important;max-width:none!important;flex-direction:column!important;align-items:stretch!important;gap:16px!important}
+  .settings-grid>.settings-card-preview{order:-1;width:100%!important;max-width:none!important;margin:0 0 20px!important;padding:16px!important}
+  .settings-grid>.settings-card-preview .payment-card.small{width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:1.62;margin:0!important}
+  .settings-grid>.card-settings-panel{order:0;width:100%!important;max-width:none!important;margin:0!important}
+}
+
+/* Shared navigation and process motion. */
+@keyframes sharppay-page-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sharppay-panel-enter{from{opacity:0;transform:translateY(-8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.dash,.transfer-page,.add-page,.cards-page,.bills-page,.bill-flow,.transactions-page,.transaction-detail-page,.transaction-receipt-page,.settings-page,.feature{animation:sharppay-page-enter .32s cubic-bezier(.22,1,.36,1) both}
+.transfer-form,.status-card,.receipt,.add-status-card,.bill-form,.bill-status-body>section,.settings-content>*{animation:sharppay-page-enter .28s cubic-bezier(.22,1,.36,1) both}
+.search-panel,.notification-panel,.profile-panel,.transaction-filters{transform-origin:top right;animation:sharppay-panel-enter .2s cubic-bezier(.22,1,.36,1) both}
+button,a,input,select{transition:border-color .18s ease,background-color .18s ease,color .18s ease,box-shadow .18s ease,opacity .18s ease,transform .18s ease}
+button:active:not(:disabled){transform:scale(.98)}
+.side{transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s ease}
+
+@media(prefers-reduced-motion:reduce){
+  .dash,.transfer-page,.add-page,.cards-page,.bills-page,.bill-flow,.transactions-page,.transaction-detail-page,.transaction-receipt-page,.settings-page,.feature,.transfer-form,.status-card,.receipt,.add-status-card,.bill-form,.bill-status-body>section,.settings-content>*,.search-panel,.notification-panel,.profile-panel,.transaction-filters{animation:none!important}
+  button,a,input,select,.side{transition:none!important}
+  button:active:not(:disabled){transform:none}
+}
+
+@container dashboard-promos (max-width:420px){
+  .promos article{padding:20px!important}
+  .promos h3{font-size:18px;line-height:25px}
+  .promos button{width:100%}
+}
+
+@container virtual-card-panel (max-width:760px){
+  .virtual-card-panel .card-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .virtual-card-panel .card-actions button{min-width:0;padding:12px;text-align:center;overflow-wrap:anywhere}
+}
+
+@container virtual-card-panel (max-width:380px){
+  .virtual-card-panel .card-actions{grid-template-columns:1fr!important}
+}
+
+@container card-settings (max-width:620px){
+  .card-settings-panel .setting-row{height:auto!important;min-height:72px;padding:12px 0;gap:16px}
+  .card-settings-panel .setting-row>span{min-width:0;flex:1}
+  .card-settings-panel .setting-row small{white-space:normal;overflow-wrap:anywhere}
+  .card-settings-panel .card-toggle{flex:0 0 44px}
+  .card-settings-panel .delete-card{height:auto!important;min-height:96px;gap:16px;align-items:flex-start}
+  .card-settings-panel .delete-card span{min-width:0;flex:1}
+  .card-settings-panel .delete-card small{white-space:normal;overflow-wrap:anywhere}
+  .card-settings-panel .delete-card button{flex:0 0 auto;min-width:120px}
+  .card-settings-panel .settings-actions{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(120px,.55fr);gap:12px}
+  .card-settings-panel .settings-actions button{width:100%!important;min-width:0!important}
+}
+
+@container card-settings (max-width:430px){
+  .card-settings-panel .delete-card{flex-direction:column}
+  .card-settings-panel .delete-card button{width:100%;min-width:0}
+  .card-settings-panel .settings-actions{grid-template-columns:1fr}
+}
+
+/* The card panel needs to reflow based on the usable main column, not phone width. */
+@media(max-width:1350px){
+  .card-overview-top{grid-template-columns:1fr!important}
+  .card-overview-top .payment-card{width:min(100%,560px)!important;max-width:100%!important;margin:0 auto}
+  .card-overview-top .card-info{width:100%;min-width:0}
+  .virtual-card-panel{overflow:hidden}
+}
+
+@media(max-width:1200px){
+  .overview,.activity{grid-template-columns:1fr!important}
+  .quick,.promos{height:auto!important}
+  .quick,.promos{margin-top:0}
+  .balance{height:auto;min-height:248px}
+  .balance section{align-items:flex-end;gap:18px;flex-wrap:wrap}
+  .balance section>p{margin-left:auto}
+  .card-overview-top{grid-template-columns:1fr!important}
+  .card-overview-top .payment-card{width:min(100%,560px);max-width:100%;margin:auto}
+  .card-info{width:100%}
+  .transfer-options>button{min-width:0}
+  .transfer-options>button span{min-width:0}
+}
+
+@media(max-width:1000px){
+  .app{background:linear-gradient(90deg,#050505 0 210px,var(--bg) 210px)}
+  .auth-shell{height:auto;min-height:690px}
+  .welcome,.login,.flow,.success{max-width:calc(100% - 48px)}
+  .transfer-options{grid-template-columns:1fr!important;height:auto!important}
+  .transfer-options>button{min-height:142px}
+  .cards-title{height:auto;min-height:60px;align-items:flex-start;flex-wrap:wrap}
+  .cards-title>span{min-width:0;flex-basis:calc(100% - 60px)}
+  .cards-title h1{overflow-wrap:anywhere}
+  .cards-title>.cards-header-action{flex-basis:auto;margin-left:60px}
+  .cards-subtitle{margin:8px 0 0 60px!important}
+  .transaction-tools{height:auto;gap:16px;flex-wrap:wrap}
+  .transaction-tools>div{max-width:100%;overflow-x:auto;padding-bottom:4px}
+  .bill-categories>div{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .bills-lower{grid-template-columns:1fr!important}
+  .recent-bill-payments{width:100%!important}
+}
+
+@media(max-width:900px){
+  .app{display:block!important;height:auto;min-height:100dvh;overflow:visible;background:var(--bg)}
+  .side{position:relative!important;top:auto;width:100%!important;height:auto!important;padding:14px 16px!important}
+  .side{min-height:0!important;max-height:none!important;align-self:auto;overflow:visible}
+  .side>.brand{margin:0 0 12px!important}
+  .side nav{width:100%!important;display:flex!important;flex-direction:row!important;gap:8px!important;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .side nav::-webkit-scrollbar{display:none}
+  .side nav button{width:auto!important;min-width:max-content!important;height:42px!important;padding:0 14px!important;font-size:14px!important}
+  .side-foot{display:none!important}
+  .main{width:100%!important;height:auto;min-height:calc(100dvh - 112px);overflow:visible;scrollbar-gutter:auto}
+  .top{height:72px!important;top:0}
+  .search{width:min(55vw,440px)!important}
+  .search-panel{top:65px!important}
+  .notification-panel,.profile-panel{top:80px!important}
+  .settings-layout{grid-template-columns:1fr!important}
+  .settings-nav{flex-direction:row!important;overflow-x:auto;scrollbar-width:none}
+  .settings-nav button{width:auto!important;min-width:max-content;white-space:nowrap}
+}
+
+/* Short laptop/tablet viewports: keep navigation usable without forcing content under it. */
+@media(min-width:901px) and (max-height:760px){
+  .side{position:sticky;height:100dvh;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+  .side>.brand{margin-bottom:16px}
+  .side nav button,.side-foot>button{height:42px}
+  .side-foot>div{padding:12px}
+  .side-foot>div p{margin:6px 0}
+}
+
+@media(max-width:720px){
+  .top{padding:0 16px!important}
+  .search{display:flex!important;width:calc(100% - 96px)!important}
+  .search input{font-size:12px}
+  .profile-trigger .avatar{width:36px;height:36px}
+  .dash-head{height:auto!important;align-items:flex-start!important;gap:12px;flex-direction:column}
+  .dash-head h1{font-size:25px!important;line-height:32px!important}
+  .dash-head>span{display:none!important}
+  .balance{padding:22px!important;border-radius:20px!important}
+  .balance-main h2{font-size:34px!important;line-height:42px!important;overflow-wrap:anywhere}
+  .balance-main p{flex-wrap:wrap;margin-bottom:16px!important}
+  .balance section{display:flex!important;align-items:stretch!important;flex-direction:column!important}
+  .balance section>div{display:grid!important;grid-template-columns:1fr 1fr;width:100%}
+  .balance section button{width:100%!important;min-width:0!important}
+  .balance section>p{width:100%;margin:0!important;justify-content:space-between;gap:16px!important}
+  .quick>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .transactions{overflow:hidden}
+  .activity>.promos{margin-top:16px!important}
+  .tx>span{min-width:0}
+  .tx b,.tx small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tx strong{white-space:nowrap}
+  .promos{height:auto!important}
+  .promos article{height:auto!important;min-height:188px;padding:24px!important}
+  .promos button{min-width:0;max-width:100%;margin-top:8px}
+  .transfer-page>header h1,.cards-heading h1,.bills-heading h1,.transactions-heading h1{font-size:28px!important}
+  .transfer-options>button{grid-template-columns:auto minmax(0,1fr) auto;padding:18px!important}
+  .transfer-options>button span b{font-size:20px!important;line-height:27px!important}
+  .transfer-options>button span small{font-size:14px!important;line-height:20px!important}
+  .transfer-lower{display:block!important}
+  .recent-recipients,.transfer-limits{margin-top:16px}
+  .amount-input>span,.amount-input>span>b,.amount-input input{font-size:32px!important;line-height:40px!important}
+  .amount-chips{overflow-x:auto;padding-bottom:4px}
+  .amount-chips button{white-space:nowrap}
+  .cards-heading{align-items:flex-start;gap:12px;flex-direction:column}
+  .cards-heading>button{width:100%}
+  .payment-card{width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:1.62;padding:clamp(18px,5vw,32px)!important}
+  .payment-card>b{font-size:clamp(18px,5vw,28px)!important}
+  .card-actions{grid-template-columns:1fr 1fr!important}
+  .details-grid,.settings-grid{display:block!important}
+  .card-information,.card-settings-panel,.settings-card-preview{margin-top:16px;padding:20px!important}
+  .delete-card{height:auto!important;gap:16px;align-items:flex-start;flex-direction:column}
+  .delete-card button{width:100%}
+  .cards-title>.cards-header-action{flex:0 0 100%!important;width:100%!important;margin:12px 0 0!important}
+  .cards-subtitle{margin:8px 0 0!important}
+  .transaction-tools{align-items:stretch!important;flex-direction:column!important}
+  .transaction-tools>div{display:flex!important;flex-wrap:nowrap!important;width:100%}
+  .transaction-tools .month-filter{width:100%;justify-content:flex-start}
+  .card-table{max-width:100%;overflow-x:auto}
+  .bill-categories>div{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .bill-categories button{min-width:0!important}
+  .bill-categories button span{min-width:0}
+  .bill-categories button b,.bill-categories button small{white-space:normal!important;overflow-wrap:anywhere}
+  .saved-billers,.recent-bill-payments{padding:20px!important}
+  .bill-flow-grid{min-width:0}
+  .bill-form,.bill-summary{min-width:0;overflow:hidden}
+  .bill-steps{max-width:100%;overflow:hidden}
+  .bill-steps>div{min-width:0}
+  .review-payment .review-list{grid-template-columns:minmax(0,1fr) minmax(0,auto)}
+  .review-payment .review-list dd{overflow-wrap:anywhere}
+  .transactions-heading{gap:12px;align-items:flex-start!important;flex-direction:column}
+  .transactions-heading .export-button{width:100%}
+  .transactions-toolbar{align-items:stretch!important;flex-direction:column!important}
+  .transactions-toolbar>label,.transactions-toolbar>div,.month-select{width:100%!important}
+  .transactions-table{max-width:100%;overflow:hidden!important}
+  .transactions-table-scroll{max-width:100%;overflow-x:auto}
+  .transaction-detail-page>header{height:auto!important;gap:12px;align-items:flex-start!important;flex-wrap:wrap}
+  .detail-header-actions{width:100%;margin-left:60px}
+  .transaction-detail-grid{grid-template-columns:1fr!important}
+  .settings-page{padding:20px 16px!important}
+  .settings-heading{height:auto!important;min-height:60px}
+  .help-page-heading{gap:14px;flex-direction:column}
+  .report-problem{width:100%!important}
+  .settings-content{min-width:0;padding:22px 18px!important}
+  .settings-profile-head>button{margin-left:0!important}
+  .settings-form.two{grid-template-columns:1fr!important}
+  .settings-form.two .settings-field{grid-column:1!important}
+  .support-options{grid-template-columns:1fr!important}
+}
+
+/* Dashboard promo cards use the compact Figma composition on phones. */
+@media(max-width:520px){
+  .activity>.promos{display:grid!important;gap:20px!important;margin-top:20px!important}
+  .promos article{width:100%!important;height:168px!important;min-height:168px!important;padding:22px!important;border-radius:14px!important;overflow:hidden}
+  .promos h3{margin:0!important;font-size:18px!important;line-height:24px!important;font-weight:700!important;white-space:normal!important}
+  .promos p{margin:7px 0 0!important;max-width:100%!important;font-size:13px!important;line-height:18px!important}
+  .promos article:last-child p{color:#aba5a5!important}
+  .promos button{display:flex!important;align-items:center!important;justify-content:center!important;width:144px!important;min-width:144px!important;max-width:144px!important;height:40px!important;margin-top:18px!important;padding:0 16px!important;border-radius:10px!important;font-size:13px!important;line-height:18px!important;font-weight:600!important}
+}
+
+@media(max-width:480px){
+  .side>.brand{justify-content:center}
+  .side nav button{font-size:0!important;min-width:44px!important;justify-content:center}
+  .side nav button .sidebar-icon{margin:0}
+  .balance-top{gap:12px;align-items:flex-start!important}
+  .balance>div small{white-space:nowrap}
+  .balance-main h2{font-size:30px!important}
+  .balance section>p{align-items:flex-start;flex-direction:column}
+  .quick>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .transfer-options>button{grid-template-columns:auto minmax(0,1fr)!important}
+  .transfer-options>button>strong{display:none}
+  .card-actions{grid-template-columns:1fr!important}
+  .payment-card footer span{font-size:11px!important}
+  .bill-categories>div{grid-template-columns:1fr!important}
+  .bill-network>div,.disco-grid,.plan-grid{grid-template-columns:1fr!important}
+  .pin-boxes{gap:8px!important}
+  .pin-boxes input,.pin-content .pin-boxes input{width:52px!important;height:52px!important}
+  .notification-panel,.profile-panel{left:8px!important;right:8px!important}
+  .settings-profile-head{display:grid!important;grid-template-columns:64px 1fr}
+  .settings-profile-head>img{width:64px;height:64px}
+  .settings-profile-head>button{grid-column:1/-1;width:100%}
+  .channels{align-items:flex-start!important;flex-direction:column!important}
+}
+
+.mobile-menu-trigger,.mobile-nav-dismiss{display:none}
+
+@media(max-width:900px){
+  .mobile-menu-trigger{width:42px;height:42px;flex:0 0 42px;padding:0;border:1px solid #e2dfdf;border-radius:10px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;z-index:1}
+  .mobile-menu-trigger span{display:block;width:19px;height:2px;border-radius:2px;background:#000}
+  .mobile-nav-dismiss{position:fixed;inset:0;z-index:49;display:block;border:0;background:rgba(0,0,0,.42);backdrop-filter:blur(1px)}
+  .side{position:fixed!important;z-index:50;left:0;top:0;width:min(320px,86vw)!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;padding:24px 20px!important;overflow-y:auto!important;transform:translateX(-102%);transition:transform .24s ease;box-shadow:16px 0 36px rgba(0,0,0,.24)}
+  .side.mobile-open{transform:translateX(0)}
+  .side>.brand{justify-content:flex-start!important;margin:0 0 24px!important}
+  .side nav{width:100%!important;display:flex!important;flex-direction:column!important;gap:4px!important;overflow:visible!important;padding:0!important}
+  .side nav button{width:100%!important;min-width:0!important;height:48px!important;padding:0 16px!important;justify-content:flex-start!important;font-size:16px!important}
+  .side-foot{display:flex!important;flex-direction:column!important;gap:16px!important;margin-top:auto!important;padding-top:20px!important}
+  .side-foot>button,.side-foot>div{width:100%!important}
+  .top{gap:12px}
+  .top .search{width:min(440px,calc(100% - 150px))!important;flex:1}
+}
+
+@media(max-width:520px){
+  .top{gap:8px}
+  .top .search{width:auto!important;flex:1;padding:0 12px}
+  .top .search input::placeholder{color:transparent}
+  .user{gap:4px}
+}
+
+@media(max-width:520px){
+  .balance{min-height:0!important;padding:20px!important;gap:18px;border-radius:20px!important;justify-content:flex-start!important}
+  .balance-top{width:100%;align-items:center!important;gap:10px}
+  .balance-label{font-size:12px;line-height:16px;white-space:nowrap}
+  .balance>div small{padding:6px 9px;font-size:11px;line-height:16px}
+  .balance-main{gap:6px}
+  .balance-main h2{font-size:28px!important;line-height:36px!important;letter-spacing:-.4px;white-space:nowrap}
+  .balance-main p{gap:0;font-size:12px;line-height:18px;white-space:nowrap;margin-bottom:16px!important}
+  .balance-main p b{margin-left:8px}
+  .balance-main p .figma-icon{margin-left:10px;flex:0 0 16px}
+  .balance-main p b{font-size:13px}
+  .balance-main p .figma-icon{width:16px;height:16px}
+  .balance section{width:100%;gap:16px!important}
+  .balance section>div{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important}
+  .balance section button{height:42px!important;padding:0 10px;font-size:14px;line-height:20px}
+  .balance section>p{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;width:100%;align-items:start!important}
+  .balance section p span{min-width:0;gap:2px;font-size:11px;line-height:16px}
+  .balance section p span:last-child{text-align:right}
+  .balance section p b{font-size:13px;line-height:20px;white-space:nowrap}
+  .search>.figma-icon,.transactions-toolbar>label>.figma-icon,.help-search>.figma-icon{width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important;flex:0 0 20px;object-fit:contain}
+  .transactions-toolbar>label,.help-search{height:46px!important;min-height:46px;padding:0 14px!important;gap:10px!important;border-radius:12px!important}
+  .transactions-toolbar input,.help-search input,.search input{min-width:0;width:100%;height:100%;padding:0!important;border:0!important;background:transparent!important;font-size:14px!important;line-height:20px!important}
+  .transactions-toolbar input::placeholder,.help-search input::placeholder,.search input::placeholder{color:#726e6e;opacity:1}
+  .bank-picker label input{height:48px!important;padding:0 14px!important;font-size:14px!important}
+}
+
+@media(max-width:720px){
+  .transactions-toolbar>label:not(.month-select),.help-search{width:100%!important;height:52px!important;min-height:52px!important;padding:0 16px!important;gap:12px!important;border:1px solid #e2dfdf!important;border-radius:12px!important;background:#fff!important;display:flex!important;align-items:center!important}
+  .transactions-toolbar>label:not(.month-select)>.figma-icon,.help-search>.figma-icon{width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important;flex:0 0 20px;object-fit:contain}
+  .transactions-toolbar>label:not(.month-select)>input,.help-search>input{min-width:0;width:100%!important;height:50px!important;padding:0!important;border:0!important;outline:0;background:transparent!important;font-size:14px!important;line-height:20px!important}
+  .transactions-toolbar>label:not(.month-select)>input::placeholder,.help-search>input::placeholder{color:#726e6e;opacity:1}
+  .transactions-toolbar>.month-select{align-self:flex-start;width:max-content!important;max-width:100%;height:44px!important;min-height:44px!important;padding:0 14px!important;gap:8px!important;border-radius:12px!important;flex:none!important}
+  .transactions-toolbar>.month-select select{width:auto;max-width:calc(100vw - 108px);font-size:14px;line-height:20px}
+  .transactions-toolbar>.month-select>.figma-icon{width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important;flex:0 0 20px;object-fit:contain}
+  .transaction-tools .month-filter{align-self:flex-start;width:max-content!important;max-width:100%;height:44px!important;min-height:44px!important;padding:0 14px!important;justify-content:flex-start}
+  .bank-picker label input{height:52px!important;padding:0 16px!important;border-radius:12px!important;font-size:14px!important}
+}
+
+/* Final phone/tablet overrides: keep these after all legacy responsive rules. */
+.promos article{display:flex!important;flex-direction:column!important;justify-content:center!important}
+
+@media(max-width:900px){
+  .promos article{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+  .promos h3,.promos p{width:100%;text-align:center!important}
+  .promos button{align-self:center!important}
+}
+
+@media(max-width:720px){
+  .activity>.promos{display:grid!important;gap:20px!important;margin-top:20px!important}
+  .promos article{width:100%!important;height:168px!important;min-height:168px!important;padding:22px!important;border-radius:14px!important;overflow:hidden}
+  .promos h3{margin:0!important;font-size:18px!important;line-height:24px!important;font-weight:700!important}
+  .promos p{margin:7px 0 0!important;font-size:13px!important;line-height:18px!important}
+  .promos article:last-child p{color:#aba5a5!important}
+  .promos button{width:144px!important;min-width:144px!important;max-width:144px!important;height:40px!important;margin-top:18px!important;padding:0 16px!important;border-radius:10px!important;font-size:13px!important;line-height:18px!important;font-weight:600!important}
+}

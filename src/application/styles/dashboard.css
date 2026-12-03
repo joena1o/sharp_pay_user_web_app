@@ -1,0 +1,100 @@
+.app{width:100%;min-width:0;grid-template-columns:256px minmax(0,1fr);overflow-x:hidden}
+.side{width:256px;padding:28px 24px 24px}
+.side>.brand{margin-bottom:28px}
+.side nav{width:208px}
+.side nav button,.side-foot>button{width:208px;height:48px;padding:0 16px;gap:14px;font-size:16px}
+.sidebar-icon{width:22px;height:22px;display:block;flex:0 0 22px}
+.side-foot>div{width:208px;padding:20px;border-radius:16px}
+.side-foot>div>b{display:grid;place-items:center}.side-foot>div>b .sidebar-icon{width:26px;height:26px}
+.main{position:relative;width:100%;min-width:0}
+.top{width:100%;height:84px;padding:0 32px}
+.search{width:440px;height:48px;gap:12px;padding:0 18px;font-size:initial}
+.search.active{position:relative;z-index:22;border-color:#090909;box-shadow:0 0 0 1px #090909}
+.figma-icon{display:block;flex:none;object-fit:contain}
+.user>button{position:relative;display:grid;place-items:center;border:0}
+.notification-trigger{cursor:pointer}
+.notification-trigger.all-read sup{display:none}
+.user>button sup{position:absolute;right:-2px;top:-4px;min-width:18px;height:18px;display:grid;place-items:center}
+.avatar{display:block;width:40px;height:40px;border-radius:50%;object-fit:cover}
+.user>span{display:none}
+.profile-trigger{position:relative!important;display:flex!important;align-items:center!important;gap:10px;width:auto!important;height:auto!important;border:0!important;border-radius:0!important;background:transparent;cursor:pointer;padding:0;color:inherit;text-align:left}
+.profile-trigger>span{display:flex;flex-direction:column;gap:1px}
+.profile-trigger b{font-size:14px;line-height:20px;font-weight:600;white-space:nowrap}
+.profile-trigger small{font-size:12px;line-height:16px;color:#726e6e;white-space:nowrap}
+.dash{width:100%;padding:28px 32px 32px}
+.dash-head{height:60px;margin-bottom:24px}
+.dash-head h1{font-size:28px;line-height:36px}
+.dash-head p{font-size:14px;line-height:20px;margin:4px 0 0}
+.dash-head>span{height:42px;display:flex;align-items:center;gap:8px;padding:0 14px}
+.overview,.activity{width:100%;grid-template-columns:minmax(0,1.9149fr) minmax(300px,1fr);gap:24px}
+.overview>*{min-width:0}
+.balance{width:100%;height:248px;padding:28px;border-radius:24px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}
+.balance-top{width:100%;display:flex;align-items:center;justify-content:space-between}
+.balance-label{display:flex;align-items:center;gap:6px}
+.balance>div small{display:flex;align-items:center;gap:6px}
+.balance-main{display:flex;flex-direction:column;gap:8px;width:100%}
+.balance-main h2{font-size:40px;line-height:48px;margin:0;font-weight:700}
+.balance-main p{display:flex;align-items:center;gap:8px;margin:0;color:#aba5a5;font-size:14px;line-height:20px}
+.balance-main p b{color:#fff;font-weight:600}
+.balance section{width:100%;margin:0}
+.balance section button{width:160px;height:44px}
+.balance section>p{gap:28px}
+.balance section p span{gap:2px;font-size:12px;line-height:16px;color:#aba5a5}
+.balance section p b{font-size:16px;line-height:24px;margin:0;font-weight:600}
+.quick{width:100%;height:248px;padding:25px}
+.quick h3{font-size:18px;line-height:26px;margin-bottom:16px}
+.quick>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
+.quick button{height:72px;justify-content:flex-start}
+.quick button i{width:44px;height:44px}
+.activity{margin-top:24px}
+.transactions{width:100%;height:400px;padding:21px 25px 24px}
+.transactions header{height:26px;align-items:center;margin-bottom:8px}
+.transactions h3{font-size:18px;line-height:26px}
+.tx{height:64px}
+.tx>i{width:40px;height:40px}
+.promos{width:100%;height:400px;gap:24px}
+.promos article{height:188px;padding:24px}
+.promos h3{font-size:20px;line-height:28px}
+.promos p{font-size:14px;line-height:20px;margin:8px 0}
+.promos button{height:44px;min-width:160px;margin-top:8px}
+.notification-dismiss{position:fixed;inset:0;z-index:20;border:0;background:transparent;cursor:default}
+.notification-panel{position:absolute;z-index:21;right:32px;top:92px;width:400px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px #00000029;display:flex;flex-direction:column;gap:4px}
+.notification-panel header{height:42px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between}
+.notification-panel h3{font-size:18px;line-height:26px;margin:0}
+.notification-panel header button,.notification-panel footer button{border:0;background:none;text-decoration:underline;font-size:14px;font-weight:600}
+.notification-panel header button:disabled{color:#aba5a5;text-decoration:none;cursor:default}
+.notification-item{width:100%;min-height:104px;padding:12px;border:0;border-radius:12px;background:#fff;display:flex;align-items:flex-start;gap:12px;text-align:left}
+.notification-item.new{background:#fffce0}
+.notification-item>i{width:40px;height:40px;border-radius:50%;background:#f5f3f3;display:grid;place-items:center;font-style:normal;flex:none}
+.notification-item.receive>i{background:#dcfce7}
+.notification-item>span{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.notification-item b{font-size:14px;line-height:20px}
+.notification-item em,.notification-item small{font-style:normal;font-size:12px;line-height:16px}
+.notification-item em{color:#383838}.notification-item small{color:#726e6e}
+.notification-panel footer{height:45px;border-top:1px solid var(--line);display:grid;place-items:center}
+.profile-panel{position:absolute;z-index:21;right:32px;top:92px;width:288px;padding:8px;background:#fff;border:1px solid #e2dfdf;border-radius:16px;box-shadow:0 12px 32px #00000029;display:flex;flex-direction:column;gap:4px}
+.profile-account{height:68px;padding:12px;display:flex;align-items:center;gap:12px}
+.profile-account>img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+.profile-account>span{display:flex;min-width:0;flex-direction:column}
+.profile-account b{font-size:16px;line-height:24px;font-weight:600;white-space:nowrap}
+.profile-account small{font-size:12px;line-height:16px;color:#726e6e;white-space:nowrap}
+.profile-divider{height:1px;background:#e2dfdf;margin:4px 0}
+.profile-item{width:100%;height:40px;padding:10px 12px;border:0;border-radius:12px;background:#fff;display:flex;align-items:center;gap:12px;color:#171717;font-size:14px;line-height:20px;font-weight:500;text-align:left;cursor:pointer}
+.profile-item:hover,.profile-item.active{background:#f5f3f3}
+.profile-item.logout{color:#ef4444}
+.search-panel{position:absolute;z-index:21;left:32px;top:73.5px;width:440px;height:307px;padding:12px 8px;background:#fff;border:1px solid #e2dfdf;border-radius:16px;box-shadow:0 12px 32px #00000029;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+.search-label{height:26px;margin:0;padding:6px 12px 4px;color:#726e6e;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.72px}
+.search-result{width:100%;height:56px;padding:10px 12px;border:0;border-radius:12px;background:#fff;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer}
+.search-result:hover,.search-result.selected{background:#f5f3f3}
+.search-result>i{width:36px;height:36px;border-radius:50%;background:#fffce0;display:grid;place-items:center;flex:none;font-size:12px;line-height:16px;font-weight:700;font-style:normal}
+.search-result.transaction>i{background:#f5f3f3}
+.search-result>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.search-result b{font-size:14px;line-height:20px;font-weight:600}
+.search-result small{color:#726e6e;font-size:12px;line-height:16px;white-space:nowrap}
+.search-divider{height:1px;background:#e2dfdf;flex:none}
+.search-all{width:100%;height:34px;padding:10px 12px 0;border:0;background:#fff;display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:20px;font-weight:600;text-align:left;cursor:pointer}
+@media(max-width:1200px){.overview,.activity{grid-template-columns:minmax(0,2fr) minmax(300px,1fr)}.balance section button{width:120px}.search{width:min(440px,42vw)}}
+@media(max-width:1000px){.app{grid-template-columns:210px minmax(0,1fr)}.side{width:210px;padding:22px 12px}.side nav,.side nav button,.side-foot>button,.side-foot>div{width:186px}.overview,.activity{grid-template-columns:1fr}.quick,.transactions,.promos{height:auto}.promos{margin-top:0}.search{width:300px}}
+@media(max-width:720px){.app{display:block}.side{width:100%}.side nav{width:100%}.side nav button{width:auto}.dash{padding:20px 16px}.top{padding:0 16px}.overview,.activity{display:block}.quick,.promos{margin-top:16px}.balance section button{width:auto}.transactions{padding:20px}.profile-trigger>span{display:none}}
+@media(max-width:720px){.search-panel{left:16px;right:16px;width:auto;top:73.5px}}
+@media(max-width:520px){.notification-panel,.profile-panel{right:12px;left:12px;width:auto}.notification-item{min-height:96px}.profile-trigger{gap:4px}.profile-trigger>.figma-icon{display:none}}

@@ -1,0 +1,6 @@
+@media(max-width:1000px){.flow,.success{width:calc(100% - 48px)}.otp{gap:7px}.otp input{width:calc((100% - 35px)/6)}}
+@media(max-width:720px){.flow,.success{width:calc(100% - 40px);margin:0 auto;padding:40px 0}.otp input{height:56px}.success .primary,.progress{width:100%}}
+
+.progress span{width:32%;transform:translateX(-110%);animation:auth-loading 1.35s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes auth-loading{0%{transform:translateX(-110%)}55%{transform:translateX(145%)}100%{transform:translateX(320%)}}
+@media(prefers-reduced-motion:reduce){.progress span{width:62%;transform:none;animation:none}}

@@ -1,0 +1,34 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/[...route]/layout,_N_T_/[...route]/page,_N_T_/dashboard/transfers"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/$c$route/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/41a693b2ae25dc33845e343fa2546e752a520a2870f7402624dcb2593e18e3de/$/dashboard/transfers",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/[...route]/page"
+    },
+    "isFallback": false
+  }
+}
