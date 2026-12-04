@@ -1,5 +1,17 @@
 /* Cross-feature responsive safeguards. Imported last so fixed Figma geometry can reflow safely. */
 html,body{max-width:100%;overflow-x:hidden}
+.pin-confirm>button{width:min(300px,100%)}
+.selected-bank{height:auto;min-height:52px;padding-block:10px}
+.selected-bank>i,.selected-bank>button{flex:none}
+.selected-bank span{min-width:0}
+.selected-bank b{line-height:1.25;overflow-wrap:anywhere}
+.transfer-page .status-primary{height:52px;border-radius:12px;font-size:16px;font-weight:700}
+.transfer-page .status-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;width:100%;margin-top:16px}
+.transfer-page .status-actions button{width:100%;min-width:0;height:52px;padding:0 20px;border:1px solid #e2dfdf;border-radius:12px;background:#fff;color:#000;font-size:16px;font-weight:600;text-decoration:none}
+.transfer-page .status-actions button:first-child{border-color:#ffea00;background:#ffea00}
+.transfer-page .status-card.success .status-actions button:first-child,.transfer-page .status-card.failed .status-actions button:first-child{border-color:#e2dfdf;background:#fff}
+.transfer-page .status-actions button:last-child{border-color:transparent;background:transparent}
+@media(max-width:420px){.transfer-page .status-actions{grid-template-columns:1fr}}
 
 /* Authentication flow: fluid columns, intrinsic height, and viewport-safe forms. */
 .auth{
@@ -592,6 +604,9 @@ button:active:not(:disabled){transform:scale(.98)}
   .balance section>p{width:100%;margin:0!important;justify-content:space-between;gap:16px!important}
   .quick>div{grid-template-columns:repeat(3,minmax(0,1fr))}
   .transactions{overflow:hidden}
+  .transactions header{gap:12px}
+  .transactions header h3{min-width:0;font-size:clamp(15px,4.4vw,18px);white-space:nowrap}
+  .transactions header button{flex:none;white-space:nowrap}
   .activity>.promos{margin-top:16px!important}
   .tx>span{min-width:0}
   .tx b,.tx small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -606,8 +621,8 @@ button:active:not(:disabled){transform:scale(.98)}
   .transfer-lower{display:block!important}
   .recent-recipients,.transfer-limits{margin-top:16px}
   .amount-input>span,.amount-input>span>b,.amount-input input{font-size:32px!important;line-height:40px!important}
-  .amount-chips{overflow-x:auto;padding-bottom:4px}
-  .amount-chips button{white-space:nowrap}
+  .amount-chips{flex-wrap:wrap;overflow:visible;padding-bottom:0}
+  .amount-chips button{flex:0 0 auto;white-space:nowrap}
   .cards-heading{align-items:flex-start;gap:12px;flex-direction:column}
   .cards-heading>button{width:100%}
   .payment-card{width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:1.62;padding:clamp(18px,5vw,32px)!important}
@@ -640,6 +655,7 @@ button:active:not(:disabled){transform:scale(.98)}
   .transactions-toolbar>label,.transactions-toolbar>div,.month-select{width:100%!important}
   .transactions-table{max-width:100%;overflow:hidden!important}
   .transactions-table-scroll{max-width:100%;overflow-x:auto}
+  .transactions-table>footer nav button:nth-child(4){display:none}
   .transaction-detail-page>header{height:auto!important;gap:12px;align-items:flex-start!important;flex-wrap:wrap}
   .detail-header-actions{width:100%;margin-left:60px}
   .transaction-detail-grid{grid-template-columns:1fr!important}
@@ -694,8 +710,8 @@ button:active:not(:disabled){transform:scale(.98)}
   .mobile-menu-trigger{width:42px;height:42px;flex:0 0 42px;padding:0;border:1px solid #e2dfdf;border-radius:10px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;z-index:1}
   .mobile-menu-trigger span{display:block;width:19px;height:2px;border-radius:2px;background:#000}
   .mobile-nav-dismiss{position:fixed;inset:0;z-index:49;display:block;border:0;background:rgba(0,0,0,.42);backdrop-filter:blur(1px)}
-  .side{position:fixed!important;z-index:50;left:0;top:0;width:min(320px,86vw)!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;padding:24px 20px!important;overflow-y:auto!important;transform:translateX(-102%);transition:transform .24s ease;box-shadow:16px 0 36px rgba(0,0,0,.24)}
-  .side.mobile-open{transform:translateX(0)}
+  .side{position:fixed!important;z-index:50;left:0;top:0;width:min(320px,86vw)!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;padding:24px 20px!important;overflow-y:auto!important;transform:translateX(-102%);transition:transform .24s ease,box-shadow .24s ease;box-shadow:none}
+  .side.mobile-open{transform:translateX(0);box-shadow:16px 0 36px rgba(0,0,0,.24)}
   .side>.brand{justify-content:flex-start!important;margin:0 0 24px!important}
   .side nav{width:100%!important;display:flex!important;flex-direction:column!important;gap:4px!important;overflow:visible!important;padding:0!important}
   .side nav button{width:100%!important;min-width:0!important;height:48px!important;padding:0 16px!important;justify-content:flex-start!important;font-size:16px!important}
@@ -736,6 +752,15 @@ button:active:not(:disabled){transform:scale(.98)}
   .transactions-toolbar input,.help-search input,.search input{min-width:0;width:100%;height:100%;padding:0!important;border:0!important;background:transparent!important;font-size:14px!important;line-height:20px!important}
   .transactions-toolbar input::placeholder,.help-search input::placeholder,.search input::placeholder{color:#726e6e;opacity:1}
   .bank-picker label input{height:48px!important;padding:0 14px!important;font-size:14px!important}
+  .bank-details{height:auto;min-height:221px;padding:20px 16px}
+  .bank-details>small{height:auto;min-height:16px}
+  .bank-details>b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;height:auto;min-height:40px;margin-top:6px;font-size:clamp(24px,7.2vw,28px);line-height:1.2;white-space:nowrap}
+  .bank-details button{height:38px;padding-inline:12px;white-space:nowrap}
+  .bank-details>span{height:auto;min-height:40px;gap:12px}
+  .bank-details strong{text-align:right;overflow-wrap:anywhere}
+  .deposit-code{height:auto;min-height:132px;padding:20px 24px;justify-content:center}
+  .deposit-code small,.deposit-code span{height:auto;line-height:18px}
+  .deposit-code b{height:auto;line-height:1.15}
 }
 
 @media(max-width:720px){
@@ -748,6 +773,14 @@ button:active:not(:disabled){transform:scale(.98)}
   .transactions-toolbar>.month-select>.figma-icon{width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important;flex:0 0 20px;object-fit:contain}
   .transaction-tools .month-filter{align-self:flex-start;width:max-content!important;max-width:100%;height:44px!important;min-height:44px!important;padding:0 14px!important;justify-content:flex-start}
   .bank-picker label input{height:52px!important;padding:0 16px!important;border-radius:12px!important;font-size:14px!important}
+}
+
+@media print{
+  body *{visibility:hidden}
+  .receipt-page,.receipt-page *,.transaction-receipt-page,.transaction-receipt-page *{visibility:visible}
+  .receipt-page,.transaction-receipt-page{position:absolute!important;inset:0!important;width:100%!important;min-height:0!important;padding:0!important;background:#fff!important}
+  .receipt-page>.transfer-title,.receipt-page>.receipt-actions,.transaction-receipt-page>header{display:none!important}
+  .receipt-page>.receipt,.transaction-receipt-page>.receipt-card{width:560px!important;max-width:100%!important;min-height:0!important;margin:0 auto!important;border:0!important;box-shadow:none!important;animation:none!important}
 }
 
 /* Final wallet override: keep after every legacy balance breakpoint. */
