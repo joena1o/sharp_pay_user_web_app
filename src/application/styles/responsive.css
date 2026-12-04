@@ -1,6 +1,6 @@
 /* Cross-feature responsive safeguards. Imported last so fixed Figma geometry can reflow safely. */
 html,body{max-width:100%;overflow-x:hidden}
-.pin-confirm>button{width:min(300px,100%)}
+.pin-confirm>button{width:min(332px,100%)}
 .selected-bank{height:auto;min-height:52px;padding-block:10px}
 .selected-bank>i,.selected-bank>button{flex:none}
 .selected-bank span{min-width:0}
@@ -110,10 +110,9 @@ button,input,select{min-width:0}
 .copy-toast{position:fixed;z-index:100;left:50%;bottom:28px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:11px 16px;border-radius:10px;background:#181818;color:#fff;font-size:13px;font-weight:600;line-height:18px;box-shadow:0 10px 28px rgba(0,0,0,.22);animation:toast-in .18s ease-out}
 @keyframes toast-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
 
-.pin-entry{position:relative;display:block;width:max-content;margin:16px auto 12px;cursor:text}
+.pin-entry{position:relative;display:block;width:max-content;max-width:100%;margin:20px auto 16px;cursor:text}
 .pin-entry .pin-boxes{margin:0}
 .pin-entry>input{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;opacity:.01;pointer-events:auto;cursor:text;caret-color:transparent}
-.pin-entry:focus-within .pin-boxes span{border-color:#090909;box-shadow:0 0 0 1px #090909}
 
 @media(max-width:900px){
   .main{padding-top:72px!important}
@@ -695,7 +694,12 @@ button:active:not(:disabled){transform:scale(.98)}
   .payment-card footer span{font-size:11px!important}
   .bill-categories>div{grid-template-columns:1fr!important}
   .bill-network>div,.disco-grid,.plan-grid{grid-template-columns:1fr!important}
-  .pin-boxes{gap:8px!important}
+  .pin-confirm{padding-inline:0}
+  .pin-confirm>.pin-lock{width:58px;height:58px}
+  .pin-confirm h2{font-size:22px;line-height:28px}
+  .pin-confirm p{font-size:14px;line-height:20px}
+  .pin-boxes{width:100%;gap:clamp(8px,3vw,12px)!important}
+  .pin-boxes span{width:clamp(52px,16vw,64px);height:clamp(52px,16vw,64px);border-radius:12px}
   .pin-boxes input,.pin-content .pin-boxes input{width:52px!important;height:52px!important}
   .notification-panel,.profile-panel{left:8px!important;right:8px!important}
   .settings-profile-head{display:grid!important;grid-template-columns:64px 1fr}
